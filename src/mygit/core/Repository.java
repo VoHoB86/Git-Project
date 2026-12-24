@@ -103,7 +103,12 @@ public class Repository {
     }
 
     public void addPullRequest(PullRequest request) {
+
         pullRequests.add(request);
+
+        if (request.getId() >= nextPullRequestId) {
+            nextPullRequestId = request.getId() + 1;
+        }
     }
 
     public MyArrayList<PullRequest> getPullRequests() {

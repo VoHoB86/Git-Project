@@ -9,6 +9,18 @@ public class Hasher {
     private Hasher() {
     }
 
+    public static String hash(String type, byte[] data) {
+
+        byte[] header = (type + " " + data.length + "\0").getBytes(StandardCharsets.UTF_8);
+
+        byte[] all = new byte[header.length + data.length];
+
+        System.arraycopy(header, 0, all, 0, header.length);
+        System.arraycopy(data, 0, all, header.length, data.length);
+
+        return hash(all);
+    }
+
     public static String hash(String text) {
 
         return hash(text.getBytes(StandardCharsets.UTF_8));

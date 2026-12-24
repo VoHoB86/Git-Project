@@ -15,7 +15,7 @@ public class DiffEngine {
 
         // این شرزو میذاریم که اگه اخر محتوا اند لاین نداشت بر اینکه مرتب بمونه فرم نوشته خودمون میریم خط بعدی
 
-        if (!ours.endsWith("\n")) {
+        if (!ours.isEmpty() && !ours.endsWith("\n"))  {
             result.append("\n");
         }
 
@@ -23,7 +23,7 @@ public class DiffEngine {
 
         result.append(theirs);
 
-        if (!theirs.endsWith("\n")) {
+        if (!theirs.isEmpty() && !theirs.endsWith("\n"))  {
             result.append("\n");
         }
 
