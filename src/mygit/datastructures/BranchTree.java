@@ -1,24 +1,20 @@
 package mygit.datastructures;
 
+import mygit.core.Branch;
+
 public class BranchTree {
 
     private class Node {
 
-        String name;
+        Branch branch;
         Node parent;
-        String forkCommitId;
-
         MyArrayList<Node> children;
-        MyLinkedList<String> commits;
 
-        Node(String name, Node parent, String forkCommitId) {
+        Node(Branch branch, Node parent) {
 
-            this.name = name;
+            this.branch = branch;
             this.parent = parent;
-            this.forkCommitId = forkCommitId;
-
             children = new MyArrayList<>();
-            commits = new MyLinkedList<>();
         }
     }
 
@@ -27,7 +23,9 @@ public class BranchTree {
 
     public BranchTree() {
 
-        root = new Node("main", null, null);
+        Branch main = new Branch("main", null, null);
+
+        root = new Node(main, null);
 
         branches = new MyHashMap<>();
 
@@ -36,6 +34,7 @@ public class BranchTree {
 
     public void insert(String name, String parentName,String forkCommitId)
     {
+
         if (branches.containsKey(name))
             throw new IllegalArgumentException("Branch already exists.");
 
@@ -44,7 +43,9 @@ public class BranchTree {
         if (parent == null)
             throw new IllegalArgumentException("Parent branch not found.");
 
-        Node node = new Node(name, parent, forkCommitId);
+        Branch branch = new Branch(name, parentName, forkCommitId);
+
+        Node node = new Node(branch, parent);
 
         parent.children.add(node);
 
@@ -63,10 +64,7 @@ public class BranchTree {
         if (node == null)
             throw new IllegalArgumentException("Branch not found.");
 
-        if (node.parent == null)
-            return null;
-
-        return node.parent.name;
+        return node.branch.getParentName();
     }
 
     public String getForkCommitId(String name) {
@@ -76,7 +74,7 @@ public class BranchTree {
         if (node == null)
             throw new IllegalArgumentException("Branch not found.");
 
-        return node.forkCommitId;
+        return node.branch.getForkCommitId();
     }
 
     public void addCommit(String name, String commitId) {
@@ -86,7 +84,7 @@ public class BranchTree {
         if (node == null)
             throw new IllegalArgumentException("Branch not found.");
 
-        node.commits.addLast(commitId);
+        node.branch.getCommits().addLast(commitId);
     }
 
     public String getHead(String name) {
@@ -96,10 +94,10 @@ public class BranchTree {
         if (node == null)
             throw new IllegalArgumentException("Branch not found.");
 
-        if (node.commits.isEmpty())
-            return node.forkCommitId;
+        if (node.branch.getCommits().isEmpty())
+            return node.branch.getForkCommitId();
 
-        return node.commits.getLast();
+        return node.branch.getCommits().getLast();
     }
 
     public MyLinkedList<String> getCommits(String name) {
@@ -109,7 +107,7 @@ public class BranchTree {
         if (node == null)
             throw new IllegalArgumentException("Branch not found.");
 
-        return node.commits;
+        return node.branch.getCommits();
     }
 
     public MyArrayList<String> getBranches() {
@@ -123,7 +121,7 @@ public class BranchTree {
 
     private void traverse(Node node, MyArrayList<String> list) {
 
-        list.add(node.name);
+        list.add(node.branch.getName());
 
         for (int i = 0; i < node.children.size(); i++) {
 
