@@ -124,6 +124,19 @@ public class FileManager implements IFileManager {
     }
 
     @Override
+    public boolean deleteEmptyDirectory(String path) {
+
+        String[] children = new File(path).list();
+
+        if (children == null || children.length > 0) {
+            return false;
+        }
+
+        deleteDirectory(path);
+        return true;
+    }
+
+    @Override
     public MyArrayList<String> listFiles(String path) {
 
         MyArrayList<String> files = new MyArrayList<>();

@@ -118,6 +118,21 @@ public class MyLinkedList<T> {
         return node.data;
     }
 
+    // از انتها به ابتدا
+    public MyArrayList<T> reversed() {
+
+        MyArrayList<T> list = new MyArrayList<>();
+
+        Node node = tail;
+
+        while (node != null) {
+            list.add(node.data);
+            node = node.prev;
+        }
+
+        return list;
+    }
+
     public boolean contains(T data) {
 
         Node node = head;

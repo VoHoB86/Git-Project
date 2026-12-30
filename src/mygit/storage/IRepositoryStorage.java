@@ -21,10 +21,8 @@ public interface IRepositoryStorage {
 
     void saveCommit(Repository repo, Commit commit);
 
-    // ذخیره فهرست اطلاعات فایل‌های Staged
     void saveStaging(Repository repo);
 
-    // 	ذخیره کپی فیزیکی فایل در Staging، در صورت نیاز
     void stageFile(Repository repo, StagedFile file);
 
     void unstageFile(Repository repo, String path);
@@ -36,4 +34,8 @@ public interface IRepositoryStorage {
     void saveMergeState(Repository repo);
 
     void savePullRequests(Repository repo);
+
+    byte[] readStagedFile(Repository repo, String path);
+
+    void copyCommit(Repository source, Repository target, Commit commit);
 }

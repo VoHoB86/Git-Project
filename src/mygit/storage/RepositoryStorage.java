@@ -341,6 +341,14 @@ public class RepositoryStorage implements IRepositoryStorage {
     }
 
     @Override
+    public byte[] readStagedFile(Repository repo, String path) {
+
+        String source = insideGitPath(repo, "staging/files/" + path);
+
+        return fileManager.readBytes(source);
+    }
+
+    @Override
     public void clearStaging(Repository repo) {
         String path = insideGitPath(repo, "staging");
         fileManager.deleteDirectory(path);
@@ -683,6 +691,44 @@ public class RepositoryStorage implements IRepositoryStorage {
         request.setStatus(status);
 
         repo.addPullRequest(request);
+    }
+
+    @Override
+    public void copyCommit(Repository source,Repository target,Commit commit)
+
+    {
+        String sourcePath = commitPath(source, commit.getHash());
+
+        String targetPath = commitPath(target, commit.getHash());
+
+        copyDirectory(sourcePath, targetPath);
+    }
+
+    private void copyDirectory(String source, String target) {
+
+        fileManager.createDirectory(target);
+
+        MyArrayList<String> files = fileManager.listFiles(source);
+
+        for (int i = 0; i < files.size(); i++) {
+
+            String file = files.get(i);
+
+            String name = Path.of(file).getFileName().toString();
+
+            fileManager.copyFile(file, Path.of(target, name).toString());
+        }
+
+        MyArrayList<String> directories = fileManager.listDirectories(source);
+
+        for (int i = 0; i < directories.size(); i++) {
+
+            String directory = directories.get(i);
+
+            String name = Path.of(directory).getFileName().toString();
+
+            copyDirectory(directory, Path.of(target, name).toString());
+        }
     }
 
 }

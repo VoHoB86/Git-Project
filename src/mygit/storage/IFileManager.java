@@ -27,4 +27,6 @@ public interface IFileManager {
     MyArrayList<String> listFiles(String path);
 
     MyArrayList<String> listDirectories(String path);
+
+    boolean deleteEmptyDirectory(String path);
 }

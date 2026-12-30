@@ -6,10 +6,12 @@ public class MyPriorityQueue<V> {
 
         V value;
         int priority;
+        long time;
 
-        Node(V value, int priority) {
+        Node(V value, int priority, long time) {
             this.value = value;
             this.priority = priority;
+            this.time = time;
         }
     }
 
@@ -19,9 +21,24 @@ public class MyPriorityQueue<V> {
         heap = new MyArrayList<>();
     }
 
+
+    private boolean isHigher(Node first, Node second) {
+
+        if (first.priority != second.priority) {
+            return first.priority > second.priority;
+        }
+
+        return first.time > second.time;
+    }
+
     public void insert(V value, int priority) {
 
-        Node node = new Node(value, priority);
+        insert(value, priority, 0);
+    }
+
+    public void insert(V value, int priority, long time) {
+
+        Node node = new Node(value, priority, time);
 
         heap.add(node);
 
@@ -31,7 +48,7 @@ public class MyPriorityQueue<V> {
 
             int parent = (i - 1) / 2;
 
-            if (heap.get(parent).priority >= heap.get(i).priority)
+            if (!isHigher(heap.get(i), heap.get(parent)))
                 break;
 
             Node temp = heap.get(parent);
@@ -60,11 +77,10 @@ public class MyPriorityQueue<V> {
             int right = 2 * i + 2;
             int largest = left;
 
-            if (right < heap.size() && heap.get(right).priority > heap.get(left).priority)
-
+            if (right < heap.size() && isHigher(heap.get(right), heap.get(left)))
                 largest = right;
 
-            if (heap.get(i).priority >= heap.get(largest).priority)
+            if (!isHigher(heap.get(largest), heap.get(i)))
                 break;
 
             Node temp = heap.get(i);
